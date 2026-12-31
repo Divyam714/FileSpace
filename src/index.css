@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #18181b;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+}
+
+/* Subtle custom scrollbars matching Linear / Raycast aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Subtle dot/grid studio backdrop for empty/preview surfaces */
+.studio-grid {
+  background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .studio-grid {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Checkerboard transparency backdrop for image previews */
+.checkerboard {
+  background-color: #f4f4f5;
+  background-image:
+    linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+    linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+    linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dark .checkerboard {
+  background-color: #111114;
+  background-image:
+    linear-gradient(45deg, #1b1b20 25%, transparent 25%),
+    linear-gradient(-45deg, #1b1b20 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b1b20 75%),
+    linear-gradient(-45deg, transparent 75%, #1b1b20 75%);
+}

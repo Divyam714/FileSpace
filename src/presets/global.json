@@ -1,0 +1,53 @@
+[
+  {
+    "id": "global-us-visa-ds160",
+    "name": "US Visa Photo (DS-160)",
+    "authority": "US Dept. of State",
+    "country": "Global",
+    "category": "Visa & Passport",
+    "fileType": "image",
+    "maxSizeKB": 240,
+    "format": "image/jpeg",
+    "widthPx": 600,
+    "heightPx": 600,
+    "aspectRatio": 1,
+    "notes": "Square 2×2 inch photo, 600×600 px, under 240 KB."
+  },
+  {
+    "id": "global-schengen-eu-visa",
+    "name": "Schengen / EU Visa Photo",
+    "authority": "EU Consulates",
+    "country": "Global",
+    "category": "Visa & Passport",
+    "fileType": "image",
+    "maxSizeKB": 200,
+    "format": "image/jpeg",
+    "widthPx": 413,
+    "heightPx": 531,
+    "aspectRatio": 0.777,
+    "dpi": 300,
+    "notes": "35×45 mm biometric photo at 300 DPI."
+  },
+  {
+    "id": "global-resume-ats-pdf",
+    "name": "Job Application / Resume PDF",
+    "authority": "ATS / Careers Portals",
+    "country": "Global",
+    "category": "General",
+    "fileType": "pdf",
+    "maxSizeKB": 500,
+    "grayscale": false,
+    "notes": "Crisp resume or portfolio PDF for strict ATS upload limits."
+  },
+  {
+    "id": "global-web-hero-webp",
+    "name": "Web-Ready Hero Image",
+    "authority": "Web & Open Source",
+    "country": "Global",
+    "category": "General",
+    "fileType": "image",
+    "maxSizeKB": 150,
+    "format": "image/webp",
+    "notes": "Fast-loading WebP asset for blogs, docs & GitHub READMEs."
+  }
+]

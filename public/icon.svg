@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#09090b"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" stroke="#27272a" stroke-width="10"/>
+  <!-- Back layered sheet -->
+  <rect x="166" y="102" width="214" height="270" rx="28" fill="#18181b" stroke="#3f3f46" stroke-width="14"/>
+  <!-- Front document frame -->
+  <path d="M132 152C132 134.327 146.327 120 164 120H278L356 198V376C356 393.673 341.673 408 324 408H164C146.327 408 132 393.673 132 376V152Z" fill="#111116" stroke="#6366f1" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M276 122V186C276 194.837 283.163 202 292 202H354" stroke="#6366f1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Geometric framing marks & emerald core -->
+  <path d="M188 264V244H208" stroke="#e4e4e7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 264V244H280" stroke="#e4e4e7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 328V348H208" stroke="#e4e4e7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 328V348H280" stroke="#e4e4e7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="244" cy="296" r="34" fill="#10b981"/>
+</svg>
