@@ -45,6 +45,13 @@ Most "free compressor" websites upload your passport photo, signature, Aadhaar, 
 
 ---
 
+## App Demo Video - On Mobile
+
+
+https://github.com/user-attachments/assets/fbf370b3-5b79-4c2d-9772-b3bec60a3e09
+
+
+
 ## Quick Start
 
 ```bash
