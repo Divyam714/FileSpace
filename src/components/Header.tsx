@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Cpu,
   Download,
+  ExternalLink,
   Lock,
   Moon,
   ShieldCheck,
@@ -10,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useFileStore } from '../store/useFileStore';
+import type { BrowserEnv } from '../utils/browserEnv';
 import { cn } from '../utils/cn';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -17,15 +19,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-function isRunningStandalone(): boolean {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
-  );
+interface HeaderProps {
+  env: BrowserEnv;
+  onOpenInstallGuide: () => void;
 }
 
-export function Header() {
+export function Header({ env, onOpenInstallGuide }: HeaderProps) {
   const theme = useFileStore((state) => state.theme);
   const toggleTheme = useFileStore((state) => state.toggleTheme);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -34,7 +33,6 @@ export function Header() {
   );
   const [installPrompt, setInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
-  const [isStandalone, setIsStandalone] = useState(() => isRunningStandalone());
   const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,7 +48,10 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (isStandalone) return;
+    if (env.isStandalone) {
+      setInstallPrompt(null);
+      return;
+    }
 
     const handleBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -59,25 +60,16 @@ export function Header() {
 
     const handleAppInstalled = () => {
       setInstallPrompt(null);
-      setIsStandalone(true);
-    };
-
-    const mediaQuery = window.matchMedia('(display-mode: standalone)');
-    const handleDisplayModeChange = (event: MediaQueryListEvent) => {
-      setIsStandalone(event.matches);
-      if (event.matches) setInstallPrompt(null);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
-    mediaQuery.addEventListener('change', handleDisplayModeChange);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
-      mediaQuery.removeEventListener('change', handleDisplayModeChange);
     };
-  }, [isStandalone]);
+  }, [env.isStandalone]);
 
   useEffect(() => {
     if (!privacyOpen) return;
@@ -106,13 +98,18 @@ export function Header() {
   }, [privacyOpen]);
 
   const handleInstallClick = async () => {
-    if (!installPrompt) return;
-    await installPrompt.prompt();
-    const choice = await installPrompt.userChoice;
-    if (choice.outcome === 'accepted') {
-      setInstallPrompt(null);
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        setInstallPrompt(null);
+      }
+      return;
     }
+    onOpenInstallGuide();
   };
+
+  const showInAppAction = !installPrompt && Boolean(env.inAppBrowser);
 
   return (
     <header className="relative z-30 flex h-14 shrink-0 items-center justify-between border-b border-zinc-200 bg-white/85 px-4 backdrop-blur-md transition-colors dark:border-zinc-800 dark:bg-zinc-950/85 sm:px-5">
@@ -153,15 +150,25 @@ export function Header() {
 
       {/* Right actions */}
       <div className="flex items-center gap-2 sm:gap-2.5">
-        {installPrompt && !isStandalone && (
+        {!env.isStandalone && (
           <button
             type="button"
             onClick={() => void handleInstallClick()}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-700 transition-colors hover:border-indigo-500/50 hover:bg-indigo-500/15 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25 sm:px-3"
           >
-            <Download className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline">Install App</span>
-            <span className="sm:hidden">Install</span>
+            {showInAppAction ? (
+              <>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Open in Browser</span>
+                <span className="sm:hidden">Open</span>
+              </>
+            ) : (
+              <>
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Install App</span>
+                <span className="sm:hidden">Install</span>
+              </>
+            )}
           </button>
         )}
 
